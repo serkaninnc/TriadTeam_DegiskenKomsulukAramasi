@@ -1,0 +1,5 @@
+﻿Yöntem,En iyi,Ortalama,Standart sapma,Optimumdan sapma % (ort.),Optimumdan sapma % (en iyi),Süre (s)
+En yakın komşu,26133,27110.6,785.2,27.39,22.79,0.000694
+En yakın komşu + 2-opt,22065,22653.8,466.7,6.45,3.68,0.010713
+Genetik algoritma,51465,54525.4,2709.7,156.2,141.82,2.664097
+VNS,21282,21293.7,26.9,0.05,0.0,2.650595
