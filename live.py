@@ -326,16 +326,14 @@ def verify(tour, D, expected=None):
     return value
 
 
-def load_instance(name, size, optimum, quiet=False):
+def load_instance(name, size, optimum):
     cities = read_tsp(BASE / "data" / (name + ".tsp"))
     if len(cities) != size:
         raise ValueError("Veri kümesinin boyutu hatalı.")
     D = build_distance_matrix(cities)
     # Referans tur sadece ölçümü denetler. Aramaya girdi olarak verilmez.
     reference = read_tour(BASE / "data" / (name + ".opt.tour"))
-    value = verify(reference, D, optimum)
-    if not quiet:
-        print(len(cities), "şehir | optimal tur uzunluğu:", value)
+    print(len(cities), "şehir | optimal tur uzunluğu:", verify(reference, D, optimum))
     return cities, D
 
 
