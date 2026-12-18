@@ -8,7 +8,7 @@ import live as m
 
 class ProjectTests(unittest.TestCase):
     def test_reference(self):
-        coords, matrix = m.load_instance("kroA100", 100, 21282)
+        coords, matrix = m.load_instance("kroA100", 100, 21282, quiet=True)
         self.assertEqual(len(coords), 100)
         for i in range(100):
             self.assertEqual(matrix[i][i], 0)
@@ -38,7 +38,7 @@ class ProjectTests(unittest.TestCase):
             self.assertEqual(sorted(m.order_crossover(child, tour, rng)), original)
 
     def test_replay(self):
-        _, matrix = m.load_instance("kroA100", 100, 21282)
+        _, matrix = m.load_instance("kroA100", 100, 21282, quiet=True)
         initial = m.two_opt(m.nearest_neighbor(matrix, 0), matrix)
         a = m.vns(matrix, initial, 3, 1, iterations=3)
         b = m.vns(matrix, initial, 3, 1, iterations=3)
@@ -47,7 +47,7 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(m.verify(a[0], matrix), a[1][-1])
 
     def test_ga_stopping_rule(self):
-        _, matrix = m.load_instance("kroA100", 100, 21282)
+        _, matrix = m.load_instance("kroA100", 100, 21282, quiet=True)
         h = []
         initial, n0 = m.ga(matrix, 0, 1)
         tour, count = m.ga(matrix, None, 1, generations=3, history=h)
@@ -56,7 +56,7 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(m.verify(tour, matrix), h[-1])
 
     def test_ga_1000_outputs(self):
-        _, matrix = m.load_instance("kroA100", 100, 21282)
+        _, matrix = m.load_instance("kroA100", 100, 21282, quiet=True)
         fixed = pd.read_csv(m.OUT / "ga_1000_sonuclari.csv").set_index("seed")
         timed = pd.read_csv(m.OUT / "ga_sonuclari.csv").set_index("seed")
         tours = pd.read_csv(m.OUT / "ga_1000_turlari.csv").set_index("seed")
@@ -80,7 +80,7 @@ class ProjectTests(unittest.TestCase):
     def test_extra_experiments(self):
         import ek_deney as ek
 
-        _, matrix = m.load_instance("kroA100", 100, 21282)
+        _, matrix = m.load_instance("kroA100", 100, 21282, quiet=True)
         extra = pd.read_csv(m.OUT / "ek_deneyler.csv")
         start = pd.read_csv(m.OUT / "baslangic_sonuclari.csv").set_index("seed")
         self.assertEqual(len(extra), 90)
@@ -103,7 +103,7 @@ class ProjectTests(unittest.TestCase):
         def read(name):
             return pd.read_csv(m.OUT / (name + ".csv"))
 
-        _, matrix = m.load_instance("kroA100", 100, 21282)
+        _, matrix = m.load_instance("kroA100", 100, 21282, quiet=True)
         main = read("vns_sonuclari")
         history = read("yakinsama")
         start = read("baslangic_sonuclari")
@@ -129,4 +129,3 @@ class ProjectTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
-
